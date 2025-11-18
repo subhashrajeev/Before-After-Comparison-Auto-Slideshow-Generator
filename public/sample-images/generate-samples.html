@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Image Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: block;
+        }
+        button {
+            background: #0070f3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+        }
+        button:hover {
+            background: #0051cc;
+        }
+        .preview {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .preview-item {
+            flex: 1;
+            min-width: 300px;
+        }
+        .preview-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sample Image Generator</h1>
+        <p>Generate simple before/after sample images for testing the application.</p>
+
+        <div class="preview">
+            <div class="preview-item">
+                <h3>Before Image</h3>
+                <canvas id="beforeCanvas" width="1080" height="1080"></canvas>
+                <button onclick="downloadImage('beforeCanvas', 'before.png')">Download Before</button>
+            </div>
+
+            <div class="preview-item">
+                <h3>After Image</h3>
+                <canvas id="afterCanvas" width="1080" height="1080"></canvas>
+                <button onclick="downloadImage('afterCanvas', 'after.png')">Download After</button>
+            </div>
+        </div>
+
+        <button onclick="generateNewSamples()">Generate New Samples</button>
+    </div>
+
+    <script>
+        function generateBeforeImage(canvas) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            // Add some shapes
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.fillRect(100, 100, 400, 400);
+            ctx.fillRect(580, 580, 400, 400);
+
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BEFORE', width / 2, height / 2);
+
+            // Add subtitle
+            ctx.font = '48px Arial';
+            ctx.fillText('Original State', width / 2, height / 2 + 100);
+        }
+
+        function generateAfterImage(canvas) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+
+            // Different gradient
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#f093fb');
+            gradient.addColorStop(1, '#f5576c');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            // Add different shapes
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * width,
+                    Math.random() * height,
+                    Math.random() * 200 + 50,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            }
+
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('AFTER', width / 2, height / 2);
+
+            // Add subtitle
+            ctx.font = '48px Arial';
+            ctx.fillText('Transformed State', width / 2, height / 2 + 100);
+        }
+
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = url;
+            link.click();
+        }
+
+        function generateNewSamples() {
+            const beforeCanvas = document.getElementById('beforeCanvas');
+            const afterCanvas = document.getElementById('afterCanvas');
+
+            generateBeforeImage(beforeCanvas);
+            generateAfterImage(afterCanvas);
+        }
+
+        // Generate initial samples on load
+        window.onload = generateNewSamples;
+    </script>
+</body>
+</html>
